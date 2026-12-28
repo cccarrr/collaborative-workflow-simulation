@@ -27,5 +27,13 @@ def calculate_recall(y_true, y_pred):
         return 0.0
     return true_positives / actual_positives
 
+def calculate_f1(y_true, y_pred):
+    precision = calculate_precision(y_true, y_pred)
+    recall = calculate_recall(y_true, y_pred)
+    if precision == 0 and recall == 0:
+        return 0
+    else:
+        f1 = 2 * (precision * recall) / (precision + recall)
+        return f1
+    
 
-# TODO: Replace this comment with your calculate_f1 function.
